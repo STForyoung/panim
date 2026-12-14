@@ -12,7 +12,7 @@ It has two parts: **Where we are** (how the app works today and the rules to fol
 
 Panim is a React Native mobile app for meditating on scripture. Users read the Bible in the app, tap the verses that speak to them, and write a reflection (and optionally a prayer). Each saved passage-plus-reflection is a **snippet**. Snippets are organised by topic and come back throughout the day as scheduled local notifications.
 
-Status: the MVP is feature-complete and not yet released. Much of the recent work has been type-checked and viewed in the iOS simulator but not exercised by hand on real devices (see Roadmap).
+Status: version 1.0 was submitted to App Store review on 2026-10-16 (iOS only; Android follows later). Much of the recent work has been type-checked and viewed in the iOS simulator but not exercised by hand on real devices (see Roadmap).
 
 ## Commands
 
@@ -367,8 +367,9 @@ In order:
 1. **Test on real devices** — an iPhone and an Android development build. Not yet exercised by hand: verse selection and "Add reflection" in the Bible tab, the reworked New/Edit forms, the pickers, reminder delivery and rotation, the offline KJV fallback, and everything on Android
 2. **App icon and splash — done.** The tree logo is in place: `assets/icon.png`, the Android adaptive and monochrome icons, and a splash lockup (tree plus PANIM wordmark, `assets/splash.png`, with `assets/splash-android.png` for Android). These only show in a native build, not in Expo Go — check them on the first development or TestFlight build. The splash background in app.json matches the app's `background` token (`#EEECE6`); keep the two in step if the token changes
 3. **Bible licensing — decided for the MVP (2026-10-12):** launch with the four online versions (NKJV, ESV, NASB, NLT) as they are, unlicensed, accepting the risk. Panim is positioned as a meditation and journaling app, not a Bible app. Licensing, or removing a version, is to be handled when the premium version is built or if a publisher objects. Do not re-raise this as a blocker. Note that removing a version at a publisher's request needs an app update (the automatic handling only covers the provider withdrawing it). KJV and BSB are public domain
-4. **Dark mode** — `userInterfaceStyle` is already `automatic`; no dark palette exists yet. Colours are all tokens, so this is mainly a second palette plus a way to switch
-5. **Premium backend** — see below
+4. **Android release (after the App Store launch)** — needs a Google Play developer account and app entry (`app.panim`). A new *personal* account must run a closed test with at least 12 testers opted in for 14 consecutive days before it can apply for production access, so allow two to three weeks; organisation accounts are exempt but need a D-U-N-S number. Play also needs a 1024×500 feature graphic, the Data safety form, content rating, target audience and ads declarations, and a manual first `.aab` upload (`eas submit` works after). Use the test period to check the outstanding Android items: clean first launch (`migrateDb` prepared statements), the tab bar fix, notifications, the back gesture
+5. **Dark mode** — `userInterfaceStyle` is already `automatic`; no dark palette exists yet. Colours are all tokens, so this is mainly a second palette plus a way to switch
+6. **Premium backend** — see below
 
 ## Future Improvements
 
